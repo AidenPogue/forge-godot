@@ -347,6 +347,7 @@ internal static class AttributeSetCodeGenerator
 			"// PostEffectExecute in a separate file declaring the same partial class.",
 			string.Empty,
 			"using Gamesmiths.Forge.Attributes;",
+			"using Gamesmiths.Forge.Core;",
 			string.Empty,
 			$"namespace {GeneratedNamespace};",
 			string.Empty,
@@ -357,6 +358,7 @@ internal static class AttributeSetCodeGenerator
 		foreach (ForgeAttributeDefinition attribute in definition.Attributes)
 		{
 			lines.Add($"\tpublic EntityAttribute @{attribute.AttributeName} {{ get; private set; }}");
+			lines.Add($"\tpublic static readonly StringKey @{attribute.AttributeName}Key = new StringKey(\"{definition.AttributeSetName}.{attribute.AttributeName}\");");
 			lines.Add(string.Empty);
 		}
 
@@ -450,3 +452,4 @@ internal static class AttributeSetCodeGenerator
 	}
 }
 #endif
+
